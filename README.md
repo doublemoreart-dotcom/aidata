@@ -35,6 +35,8 @@ CI 會在 push 與 pull request 時執行相同測試，包含版本日期、來
 
 ## 更新流程
 
+從 `doublemoreart-dotcom/aidata` 的 GitHub `main` 建立工作分支。開工前依 [AGENTS.md](AGENTS.md) 檢查開發目錄、工作樹與未合併 PR。
+
 ```bash
 npm run update:start -- --date YYYY-MM-DD --sources-checked --valuation-checked
 # 編輯 index.html
@@ -50,7 +52,7 @@ npm run update:finish
 - 所有變更都透過 PR，經擁有者同意後才合併。
 - 發布完成後，更新本機 `main` 並執行 `npm run release:verify`，確認線上內容與 repo 一致。
 - 本 repo 不放 `CNAME`；網域由首頁 repo `doublemoreart-dotcom.github.io` 管理。
-- 舊的 `dinopeng-com` 與 `aidata-portal` 已不再發布正式網站，不需要同步。
+- `dinopeng-com` 與 `aidata-portal` 是舊發布入口。開發、發布與回退均在 `doublemoreart-dotcom/aidata` 進行。
 
 ## 安全退版
 
