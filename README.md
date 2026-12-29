@@ -3,7 +3,7 @@
 AI 產業滲透率、公司估值與產業影響的資料觀察網站。
 
 - 正式網址：https://dinopeng.com/aidata/
-- 入口網站：https://dinopeng.com/
+- 首頁：https://dinopeng.com/
 
 ## 專案結構
 
@@ -41,27 +41,27 @@ npm run update:start -- --date YYYY-MM-DD --sources-checked --valuation-checked
 npm run update:finish
 ```
 
-完成後開 PR。`npm run update:status` 會顯示目前階段與下一步。開始前請先閱讀 `DATA_UPDATE.md`，包含網域切換前的限制。
+完成後開 PR。`npm run update:status` 會顯示目前階段與下一步。開始前請先閱讀 `DATA_UPDATE.md`。
 
 ## 發佈關係
 
-正式網站由入口網站 repo 統一部署至 GitHub Pages；本 repo 是 AI Data 的獨立來源。每小時的同步工作會將本 repo 的 `index.html` 與 `assets/` 複製到入口 repo 的 `aidata/`。
+本 repo 的 `main` 由 GitHub Pages 直接發布到 https://dinopeng.com/aidata/ ，**合併到 `main` 即上線**，不經過其他 repo。
 
-- 網頁、資料與 GA4 變更必須先維護在本 repo。
-- 入口 repo 的 `aidata/` 是部署快照，不是主要編輯來源。
-- 本 repo 不放 `CNAME`；`dinopeng.com` 由入口 repo 管理。
+- 所有變更都透過 PR，經擁有者同意後才合併。
+- 發布完成後，更新本機 `main` 並執行 `npm run release:verify`，確認線上內容與 repo 一致。
+- 本 repo 不放 `CNAME`；網域由首頁 repo `doublemoreart-dotcom.github.io` 管理。
+- 舊的 `dinopeng-com` 與 `aidata-portal` 已不再發布正式網站，不需要同步。
 
 ## 安全退版
 
-Push 被拒絕或網路中斷時，遠端不會產生半個 commit，修正後重新 push 即可。若變更已推送且發布後發現問題，使用反向 commit 保留歷史：
+發布後發現問題時，用反向 commit 保留歷史，並透過 PR 退版：
 
 ```bash
 git fetch origin
-git switch main
-git pull --ff-only
+git switch -c revert/<說明> origin/main
 git revert <bad_commit_sha>
 npm test
-git push origin main
+git push -u origin revert/<說明>
 ```
 
-退版 push 成功後，入口 repo 會在下一次自動同步回復正式網站；也可在入口 repo 手動執行 `Sync project sites` workflow 加速回復。
+若要退回的是 merge commit，請改用 `git revert -m 1 <merge_commit_sha>`。經擁有者同意合併後，GitHub Pages 會重新發布；再確認正式網址已恢復。

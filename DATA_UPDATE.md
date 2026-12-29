@@ -181,10 +181,6 @@ ai_industry_penetration_2026-09-08.html
 
 `tests/valuation-ranking.test.mjs` 會核對部分排行榜數字與市值基準日。資料確實更新時，需依查核結果同步修改測試的預期值。
 
-## 網域切換前的限制
-
-在 `dinopeng.com` 改由各專案 repo 直接發布之前，正式站仍由 `dinopeng-com` 的共用同步更新。這段期間**不要合併帶有新版本日期的更新**：舊同步的測試會因日期不一致而失敗，並一併擋住其他專案的更新。切換完成後移除本節。
-
 ## 驗收標準
 
 - 新檔名符合 `ai_industry_penetration_YYYY-MM-DD.html`。
