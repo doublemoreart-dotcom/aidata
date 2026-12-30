@@ -1045,13 +1045,20 @@ button, select { font-family: inherit; }
   overflow-y: auto;
   background: var(--page-surface);
   border-left: 0.5px solid var(--page-border);
-  box-shadow: -20px 0 48px rgba(0,0,0,0.22);
+  box-shadow: none;
   padding: clamp(20px, 4vw, 32px);
   transform: translateX(100%);
-  transition: transform 0.24s ease;
+  visibility: hidden;
+  /* Keep the panel and its shadow until the slide-out ends. */
+  transition: transform 0.24s ease, visibility 0s linear 0.24s, box-shadow 0s linear 0.24s;
 }
 body.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
-.impact-detail-drawer[aria-hidden="false"] { transform: translateX(0); }
+.impact-detail-drawer[aria-hidden="false"] {
+  box-shadow: -20px 0 48px rgba(0,0,0,0.22);
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.24s ease;
+}
 .gsap-motion .drawer-backdrop,
 .gsap-motion .impact-detail-drawer { transition: none; }
 .drawer-close { appearance: none; border: 0.5px solid var(--page-border); background: var(--page-surface-alt); color: var(--page-text); border-radius: 6px; min-height: 32px; padding: 0 10px; cursor: pointer; margin-bottom: 1rem; }
@@ -1226,6 +1233,7 @@ body.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
   .section-visual img,
   .drawer-backdrop,
   .impact-detail-drawer,
+  .impact-detail-drawer[aria-hidden="false"],
   .bar-fill,
   .radar-static-area,
   .radar-static-point { transition: none; }
@@ -2870,7 +2878,8 @@ document.querySelectorAll('[data-capability-group]').forEach(btn => {
   });
 });
 document.querySelectorAll('[data-drawer-close]').forEach(el => {
-  el.addEventListener('click', closeDrawers);
+  // Do not pass the click event: it would be read as `immediate` and skip the slide-out.
+  el.addEventListener('click', () => closeDrawers());
 });
 const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScYr_-_MGfh0lV8Mps7tuvWMi7wX_qfDs1CVm7b51aRTRUY1w/viewform?usp=header';
 const reportEmail = 'doublemore.art@gmail.com';
