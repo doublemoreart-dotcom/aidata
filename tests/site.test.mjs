@@ -47,3 +47,21 @@ test("keeps every inline script syntactically valid", () => {
     assert.doesNotThrow(() => new Function(script[1]), `inline script ${index + 1}`);
   }
 });
+
+test("hides closed detail drawers and their shadow until opened", () => {
+  const closed = html.match(/\n\.impact-detail-drawer \{([^}]*)\}/)?.[1] || "";
+  const open = html.match(/\n\.impact-detail-drawer\[aria-hidden="false"\] \{([^}]*)\}/)?.[1] || "";
+
+  assert.match(closed, /box-shadow: none;/);
+  assert.match(closed, /visibility: hidden;/);
+  assert.match(closed, /visibility 0s linear 0\.24s/);
+  assert.match(closed, /box-shadow 0s linear 0\.24s/);
+  assert.match(open, /box-shadow: -20px 0 48px rgba\(0,0,0,0\.22\);/);
+  assert.match(open, /visibility: visible;/);
+  assert.equal((html.match(/<aside class="impact-detail-drawer[^>]*aria-hidden="true"/g) || []).length, 5);
+});
+
+test("plays the slide-out when a drawer is closed by click", () => {
+  assert.match(html, /el\.addEventListener\('click', \(\) => closeDrawers\(\)\);/);
+  assert.doesNotMatch(html, /addEventListener\('click', closeDrawers\)/);
+});
